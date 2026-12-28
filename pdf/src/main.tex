@@ -1,0 +1,341 @@
+% !TEX program = xelatex
+\documentclass[UTF8,a4paper,zihao=5,fontset=none]{ctexart}
+
+% ---------------- 页面与字体 ----------------
+\usepackage{geometry}
+\geometry{top=3cm,bottom=3cm,left=2.5cm,right=2.5cm}
+
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Termes}
+\setmonofont{TeX Gyre Termes}
+
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf,Path=/usr/share/texlive/texmf-dist/fonts/opentype/public/fandol/]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\setCJKfamilyfont{zhsong}{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setCJKfamilyfont{zhhei}{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKfamilyfont{zhkai}{FandolKai-Regular.otf}
+\providecommand{\songti}{}\renewcommand{\songti}{\CJKfamily{zhsong}}
+\providecommand{\heiti}{}\renewcommand{\heiti}{\CJKfamily{zhhei}}
+\providecommand{\kaishu}{}\renewcommand{\kaishu}{\CJKfamily{zhkai}}
+
+% ---------------- 版式与宏包 ----------------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{xeCJK}
+\xeCJKsetup{PunctStyle=plain}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds}
+
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={AIGC 工程伦理风险及其治理路径研究},
+  pdfauthor={丁锐},
+  pdfsubject={工程伦理}
+}
+
+\pagestyle{plain}
+\linespread{1.5}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+
+% ---------------- 标题格式 ----------------
+\ctexset{
+  section={
+    format={\zihao{2}\songti\raggedright},
+    aftername={\quad},
+    beforeskip=14pt plus 4pt minus 2pt,
+    afterskip=9pt plus 2pt minus 2pt,
+  },
+  subsection={
+    format={\zihao{5}\heiti\raggedright},
+    aftername={\quad},
+    beforeskip=9pt plus 2pt minus 1pt,
+    afterskip=5pt plus 1pt minus 1pt,
+  },
+  subsubsection={
+    format={\zihao{5}\songti\bfseries\raggedright},
+    aftername={\quad},
+    beforeskip=7pt plus 1pt minus 1pt,
+    afterskip=4pt plus 1pt minus 1pt,
+  },
+}
+
+% ---------------- 图表标题（小五号，中英文对照） ----------------
+\DeclareCaptionFont{xiaowu}{\zihao{-5}}
+\captionsetup{
+  font=xiaowu,
+  labelsep=quad,
+  justification=centering,
+  singlelinecheck=false
+}
+\captionsetup[table]{position=top,skip=3pt,labelsep=quad}
+\captionsetup[figure]{position=bottom,skip=4pt}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+
+% ---------------- 首页脚注 ----------------
+\newcommand{\blfootnote}[1]{%
+  \begingroup
+  \renewcommand{\thefootnote}{}%
+  \footnotetext{\zihao{-5}#1}%
+  \endgroup
+}
+
+% ---------------- 常用缩写 ----------------
+\newcommand{\AIGC}{AIGC}
+
+\begin{document}
+
+% ======================== 中文题名与作者 ========================
+\begin{center}
+  {\zihao{-2}\heiti AIGC 工程伦理风险及其治理路径研究\par}
+  \vspace{10pt}
+  {\zihao{4}\kaishu 丁\ 锐\par}
+  \vspace{4pt}
+  {\zihao{-5}\songti （71295902014\quad 软件工程学院\quad 软件工程）\par}
+\end{center}
+
+
+\vspace{6pt}
+
+% ======================== 中文摘要与关键词 ========================
+\noindent{\zihao{-5}\heiti 摘\ \ 要：}{\zihao{-5}\songti
+生成式人工智能（AIGC）正由演示性工具演变为软件工程研发流程中的生产要素，在提升开发效率的同时，也引发了训练数据与生成内容的权属争议、多主体参与下的责任归属模糊、生成内容的真实性与透明度不足以及企业机密和个人数据外流等工程伦理问题。本文以 GitHub Copilot 集体诉讼、律师提交 AI 伪造判例、三星员工向 ChatGPT 上传机密代码以及深度伪造与生成内容标识制度等国内外典型事件为研究对象，采用文献分析、案例比较与规范分析相结合的方法，梳理了 AIGC 嵌入软件工程活动后的伦理风险图谱。研究发现，AIGC 工程伦理风险并非偶发的产品缺陷，而是源于技术范式的结构性变化：参与主体由“人—工具—人”扩展为“人—模型提供方—部署平台—人”，模型的黑箱特征与输出的不可复现性削弱了传统工程活动的可追溯性与可追责性，从而放大了工程伦理中的多手问题与责任鸿沟。在此基础上，本文从伦理原则、技术手段与制度规范三个层面构建了协同治理框架，并提出将伦理约束前移并嵌入需求、数据、开发、测试和运营全流程的控制点方案。研究认为，AIGC 工程伦理治理应当从伦理、技术、制度三个层面协同推进，只有坚持知情、可控、可责、公正的工程原则，将数据溯源、内容标识、质量护栏和日志审计等技术手段与法律法规、组织规范、行业标准相结合，并使伦理审查成为研发流程的默认门禁，才能使 AIGC 在软件工程中的应用可验证、可追溯、可负责，实现技术创新与伦理责任的平衡。\par}
+
+\vspace{2pt}
+\noindent{\zihao{-5}\heiti 关键词：}{\zihao{-5}\songti 生成式人工智能；工程伦理；责任归属；内容标识；协同治理\par}
+
+
+% ======================== 正文 ========================
+\section{引言}
+
+\subsection{研究背景}
+
+生成式人工智能（Generative Artificial Intelligence，AIGC）在近三年内完成了从技术演示到生产力工具的转变。2022 年底大语言模型对话产品发布后，代码生成、文本创作、图像与音视频合成等能力迅速嵌入软件工程的日常活动。Stack Overflow 2024 年开发者调查显示，在开发流程中正在使用 AI 工具的开发者占比已由 2023 年的 44\% 上升至 2024 年的 62\%\cite{so2024}，代码助手正在成为许多团队的标准配置。然而，技术普及并没有同步带来规则与责任体系的确立。2022 年 11 月，GitHub Copilot 因训练数据与生成代码的版权问题在美国加州被提起集体诉讼\cite{doe2022}；2023 年，美国律师因在诉讼文书中提交 ChatGPT 伪造的判例而被法院处罚\cite{mata2023}；同年 3 月，三星员工将内部代码与设备数据上传至 ChatGPT，引发企业机密外流事件。与此同时，中国相继出台《生成式人工智能服务管理暂行办法》\cite{cac2023}与《人工智能生成合成内容标识办法》\cite{cac2025}，将生成式人工智能纳入法治化治理轨道。这些事件表明，AIGC 的工程伦理问题已经由“技术能否实现”转变为“出了问题由谁负责、如何证明、如何预防”。
+
+从工程伦理的视角看，软件工程活动具有明确的目的性、群体性与社会性，工程师不仅要对技术指标负责，还要对用户、组织和社会承担职业责任\cite{li2016}。当生成式模型作为“协作者”进入需求分析、代码编写、测试与运维等环节时，传统的“开发者—工具—用户”责任链条被拉长，模型提供方、部署平台、数据提供者等新主体加入其中，责任边界变得模糊。因此，系统分析 AIGC 工程应用中的伦理风险，并探索可落地的治理路径，具有重要的理论意义与现实价值。
+
+\subsection{研究思路与方法}
+
+本文采用文献分析、案例比较与规范分析相结合的方法。首先，选取国内外具有代表性的四类事件，覆盖版权、责任、保密与真实性四种伦理冲突；其次，从知识产权、责任归属、透明真实、隐私安全四个维度归纳 AIGC 工程伦理的核心问题，并借助责任链模型解释多手问题与责任鸿沟的形成机理；最后，从伦理、技术、制度三个层面构建协同治理框架，并将治理要求映射到软件工程研发流程的具体控制点。研究资料主要来源于监管文件、司法案例、行业调查报告与工程伦理领域的经典文献。
+
+\section{AIGC 工程应用中的典型伦理事件}
+
+\subsection{GitHub Copilot 集体诉讼}
+
+2022 年 11 月，一批开源开发者在加州北区联邦法院对 GitHub、Microsoft 与 OpenAI 提起集体诉讼\cite{doe2022}。原告主张，Copilot 在训练阶段使用了大量受开源许可证约束的代码，生成结果时常输出与训练数据高度相似的片段，却未保留原作者署名、版权声明与许可证信息，涉嫌违反开源许可、违约及版权侵权。案件的争议焦点集中在三个方面：训练阶段使用公开代码是否构成合理使用；当生成片段与训练数据高度相似时，责任应由模型提供方还是使用者承担；代码助手的建议是否构成对代码合法性的担保。2024 年，法院驳回了大部分指控，仅保留两项次要指控，案件并未形成终局结论。但无论判决结果如何，该案促使行业开始重视训练数据合规、代码溯源与许可证识别问题，多家企业随后出台了限制或审核 AI 生成代码的内部规定。
+
+\subsection{律师提交 AI 伪造判例事件}
+
+2023 年，美国纽约南区联邦法院在 Mata v. Avianca 案中处理了一起典型事件\cite{mata2023}：原告律师使用 ChatGPT 检索支持性判例，得到 6 个看似可信的案例并写入法律文书，但这些案例的案号、法官与判决内容均为模型虚构。在对方律师与法官查证不到后，相关律师又让 AI 生成“证据”进行解释，进一步作出不实陈述，最终被法院处以罚款并移送律师纪律机构处理。该事件暴露的问题具有普遍性：专业人员把生成式 AI 当作权威信息源，跳过了最基本的核验义务，将自身对委托人与法院的诚信、勤勉义务“外包”给工具；出错后又试图用 AI 掩盖错误，使技术失误升级为职业失范。它提醒工程人员，AI 输出只是“待验证的候选答案”，专业人员的核验责任不能被工具替代。
+
+\subsection{三星代码泄露事件}
+
+2023 年 3 月，三星允许部分员工使用 ChatGPT 辅助工作后，发生了机密信息泄露事件。员工为提高效率，将设备测量数据、内部代码等内容直接粘贴进 ChatGPT 对话框。由于输入内容可能被服务方用于模型训练或由人工审阅，企业机密越过了组织边界。事后短时间内连续出现多起类似上传事件，说明问题并非个别人的疏忽，而是缺少明确的工具使用规范与数据边界约束。三星随后一度禁止员工在内部设备与网络中使用外部生成式 AI 工具，同时启动内部专用 AI 工具研发，并制定员工守则以明确“允许使用什么工具、可以输入什么数据”。Apple、JPMorgan 等企业也相继限制员工将机密信息输入外部聊天机器人。该案例说明，对工程组织而言，最先到来的风险往往不是“AI 会犯错”，而是“数据会外流”。
+
+\subsection{深度伪造与内容标识制度}
+
+随着生成内容从文本扩展到图像、音频与视频，深度伪造引发的诈骗、虚假信息传播等风险持续上升。为回应生成内容真实性风险，中国于 2023 年 8 月施行《生成式人工智能服务管理暂行办法》\cite{cac2023}，明确服务提供者对训练数据、生成内容与用户权益的责任，并要求对生成内容进行标识；2025 年 9 月施行的《人工智能生成合成内容标识办法》\cite{cac2025}进一步要求同时添加显式标识（用户可见提示）与隐式标识（文件元数据），覆盖文本、图片、音频、视频、虚拟场景等多种形态。与之配套的《网络安全技术 生成式人工智能服务安全基本要求》\cite{gb45654}对训练数据安全、模型安全与安全运营提出了具体技术指标。制度逻辑由此从“事后追责”转向“事前标识”与“全流程治理”，为工程实践提供了明确的外部约束。
+
+\begin{table}[htbp]
+\centering
+\caption{四类典型事件及其伦理冲突对比}
+\zihao{-5}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\centering\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+事件 & 时间 & 主要伦理冲突 & 对工程实践的启示 \\
+\midrule
+GitHub Copilot 集体诉讼 & 2022—2024 & 版权与开源许可、训练数据合规 & 许可合规不能等待判决，应前移至研发流程 \\
+律师提交 AI 伪造判例 & 2023 & 专业责任、核验义务、AI 幻觉 & AI 输出是候选答案，核验责任不可外包 \\
+三星员工上传机密代码 & 2023 & 企业机密、数据边界、知情同意 & 先控制数据外流，再谈效率提升 \\
+深度伪造与内容标识制度 & 2023—2025 & 真实性、透明度、平台责任 & 显式与隐式标识应成为产品默认能力 \\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}
+\raggedright\zihao{-5} 注：根据公开司法材料、监管文件及行业报道整理。
+\label{tab:events}
+\end{table}
+
+\section{AIGC 工程伦理的核心问题}
+
+AIGC 嵌入软件工程活动后，伦理风险并非孤立存在，而是围绕“数据—模型—人—组织”形成相互关联的风险网络。图~\ref{fig:risks} 从知识产权、责任归属、透明真实、隐私安全四个维度对核心问题进行了归纳。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\zihao{-5}, >=Stealth,
+  box/.style={draw, rounded corners=2pt, align=center, text width=3.0cm, minimum height=1.05cm, inner sep=4pt},
+  hub/.style={draw, rounded corners=3pt, fill=gray!10, align=center, text width=2.5cm, minimum height=1.1cm, inner sep=4pt},
+  arrow/.style={->, thick, draw=gray!65}]
+  \node[hub] (hub) at (0,0) {\textbf{AIGC 工程伦理}\\[-1pt]核心问题};
+  \node[box, fill=red!5] (ip) at (-4.1,1.55) {\textbf{知识产权}\\[-1pt]数据来源与成果归属};
+  \node[box, fill=orange!8] (resp) at (4.1,1.55) {\textbf{责任归属}\\[-1pt]多手问题与责任鸿沟};
+  \node[box, fill=blue!5] (trans) at (-4.1,-1.55) {\textbf{透明与真实}\\[-1pt]知情权与内容真实性};
+  \node[box, fill=green!6] (priv) at (4.1,-1.55) {\textbf{隐私与安全}\\[-1pt]数据边界与记忆泄露};
+  \draw[arrow] (hub) -- (ip);
+  \draw[arrow] (hub) -- (resp);
+  \draw[arrow] (hub) -- (trans);
+  \draw[arrow] (hub) -- (priv);
+  \draw[arrow, dashed, draw=gray!55] (ip) -- (trans);
+  \draw[arrow, dashed, draw=gray!55] (resp) -- (priv);
+\end{tikzpicture}
+\caption{AIGC 工程伦理四类核心问题及其关系}
+\label{fig:risks}
+\end{figure}
+
+\subsection{知识产权与数据合规}
+
+AIGC 的知识产权争议贯穿训练与生成两个阶段。在训练阶段，模型开发者使用海量公开代码、文本与图像，其中包含大量受著作权法与开源许可证约束的作品。由于训练数据规模巨大、来源复杂，逐一取得授权在实践中几乎不可行，合理使用、法定许可等制度的适用边界因此成为争论焦点\cite{bender2021}。在生成阶段，模型输出可能与训练样本高度相似，甚至复现原作品的实质性表达。此时，生成内容是否构成作品、权利归属于模型提供方、使用者还是原始作者，现行著作权制度尚未给出统一答案\cite{wang2017}。对于软件工程而言，若 AI 生成的代码片段与开源项目高度相似却未保留许可证信息，企业就可能在使用中面临违约与侵权风险。因此，数据来源审查、许可证识别与生成结果相似度检测应成为工程实践的常规环节。
+
+\subsection{责任归属与责任鸿沟}
+
+\subsubsection{多手问题}
+
+工程伦理中的“多手问题”（problem of many hands）是指当一项活动的参与者众多、分工复杂时，任何一个个体都难以对最终结果承担完整责任\cite{martin2005}。在 AIGC 场景中，模型提供方负责数据、训练与模型服务，部署平台负责接口、插件与业务集成，开发者负责提示设计、代码采纳与系统实现，用户则负责使用与反馈。参与主体越多，每一方都倾向于把责任推给上游或下游：模型方强调输出由用户提示决定，开发者强调建议来自模型，平台强调自身仅提供工具。责任在链条中被不断稀释，最终出现“人人有份、无人负责”的局面。
+
+\subsubsection{责任鸿沟}
+
+“责任鸿沟”（responsibility gap）原指技术系统的行为超出其设计者与使用者的预见与控制范围，导致无人能为系统行为负责\cite{jobin2019}。生成式模型具有概率性与随机性，相同输入可能得到不同输出，且难以复现完整推理过程；模型的黑箱特征使决策依据不可解释，事故发生后难以定位是数据、模型、提示还是集成环节出错。由此形成“证据缺失”与“问责错位”：处于链条末端、最容易被追责的使用者，恰恰是最缺乏控制力的一方。若“我只是用了 AI 的建议”可以成为免责理由，工程师的职业责任将被系统性削弱；反之，若要求开发者对不可解释的模型输出承担全部责任，又会造成责任分配的失衡。图~\ref{fig:chain} 对比了传统模式与 AIGC 模式的责任链结构。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\zihao{-5}, >=Stealth,
+  pbox/.style={draw, rounded corners=2pt, align=center, text width=2.1cm, minimum height=0.72cm, inner sep=3pt, fill=gray!4},
+  abox/.style={draw, rounded corners=2pt, align=center, text width=1.95cm, minimum height=0.72cm, inner sep=3pt, fill=blue!4},
+  box2/.style={draw, rounded corners=2pt, align=center, text width=1.95cm, minimum height=0.72cm, inner sep=3pt, fill=green!5},
+  arr/.style={->, thick, draw=gray!70}]
+  \node[anchor=west] at (-8.5,0.85) {\textbf{传统模式}};
+  \node[pbox] (a1) at (-5.35,0.85) {开发者};
+  \node[pbox] (a2) at (-2.55,0.85) {工具 / 平台};
+  \node[pbox] (a3) at (0.25,0.85) {用户};
+  \draw[arr] (a1) -- (a2);
+  \draw[arr] (a2) -- (a3);
+  \node[anchor=west, text=green!45!black] at (1.75,0.85) {责任链清晰};
+
+  \node[anchor=west] at (-8.5,-0.55) {\textbf{AIGC 模式}};
+  \node[abox] (b1) at (-5.85,-0.55) {开发者};
+  \node[abox] (b2) at (-3.6,-0.55) {模型提供方};
+  \node[box2] (b3) at (-1.35,-0.55) {部署平台};
+  \node[abox] (b4) at (0.9,-0.55) {用户};
+  \draw[arr] (b1) -- (b2);
+  \draw[arr] (b2) -- (b3);
+  \draw[arr] (b3) -- (b4);
+  \node[anchor=west, text=red!70!black, font=\zihao{-5}\bfseries] at (2.25,-0.55) {责任？};
+
+  \node[draw, dashed, rounded corners=2pt, fill=red!4, text width=12.1cm, align=center, minimum height=0.58cm, inner sep=3pt] at (-1.85,-1.75)
+    {黑箱：训练数据不可见 \quad 输出不可复现 \quad 决策依据不可解释};
+\end{tikzpicture}
+\caption{传统模式与 AIGC 模式的责任链对比}
+\label{fig:chain}
+\end{figure}
+
+\subsection{透明性与真实性}
+
+透明性要求用户知晓自己正在与 AI 交互或使用生成内容，真实性要求生成内容不误导公众。AIGC 在这两方面均面临挑战。一方面，生成模型可以批量制造语言流畅、格式规范的文本与代码，其错误往往以“貌似权威”的形式出现，即所谓“幻觉”（hallucination），用户若缺乏专业知识很难识别\cite{dwivedi2023}。另一方面，若生成内容未添加标识，深度伪造的图片、音频与视频就可能冒充真实信息传播，损害公众知情权与社会信任。对于软件工程而言，AI 生成的代码同样可能存在逻辑错误、安全漏洞或对第三方库的错误调用，若缺乏人工复核与测试验证，风险将沿交付链路传导至生产系统。因此，透明与真实不仅是内容平台的责任，也是工程团队在需求确认、代码评审与测试验收中必须落实的要求。
+
+\subsection{隐私安全与数据边界}
+
+AIGC 的隐私与安全风险主要体现在数据输入、模型训练与模型滥用三个环节。员工将企业内部代码、客户数据或个人信息输入外部模型时，数据可能被服务方用于训练或被人工审阅，造成企业机密与个人隐私外流。训练数据中若包含个人信息，模型可能在生成阶段复现这些信息，形成“记忆泄露”；而由于模型参数难以精准删除特定数据，个人对其信息的删除权、更正权面临技术障碍。此外，模型还可能被用于生成钓鱼邮件、恶意代码或攻击脚本，给安全防护带来新挑战。对工程组织而言，建立数据分类分级制度、明确“可输入/禁输入”清单、采用私有化部署或数据脱敏手段，是控制隐私与安全风险的基础措施。
+
+\section{AIGC 工程伦理的治理路径}
+
+针对上述问题，本文提出由伦理原则、技术手段与制度规范构成的三层治理框架（图~\ref{fig:framework}），并将治理要求映射到软件工程研发流程的具体控制点。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\zihao{-5}, >=Stealth,
+  layer/.style={draw, rounded corners=3pt, minimum width=11.2cm, minimum height=0.9cm, align=center, inner sep=4pt},
+  arr/.style={->, thick, draw=gray!65}]
+  \node[layer, fill=blue!5] (eth) at (0,1.5) {\textbf{伦理层（定方向）}\quad 知情 \quad 可控 \quad 可责 \quad 公正};
+  \node[layer, fill=green!5] (tech) at (0,0.25) {\textbf{技术层（给手段）}\quad 数据溯源 \quad 内容标识 \quad 质量护栏 \quad 日志审计};
+  \node[layer, fill=orange!8] (inst) at (0,-1.0) {\textbf{制度层（划底线）}\quad 法律法规 \quad 组织规范 \quad 行业标准 \quad 职业伦理};
+  \draw[arr] (eth) -- (tech);
+  \draw[arr] (tech) -- (inst);
+  \node[align=center, text width=10.5cm] at (0,-2.15) {工程落地：需求 $\rightarrow$ 数据 $\rightarrow$ 开发 $\rightarrow$ 测试 $\rightarrow$ 运营（默认门禁）};
+\end{tikzpicture}
+\caption{AIGC 工程伦理三层治理框架}
+\label{fig:framework}
+\end{figure}
+
+\subsection{伦理层面：确立可负责的工程原则}
+
+伦理层面的核心是把“负责任”从抽象口号转化为可操作的工程原则。其一，知情原则，要求在产品界面、交互流程与文档中明确提示 AI 的参与，让用户知晓生成内容的来源与局限。其二，可控原则，要求在版权、安全、对外承诺等关键环节保留人工判断与否决权，避免完全依赖自动生成。其三，可责原则，要求明确模型提供方、部署平台、开发者与用户各自的责任边界，并在组织内部指定复核人与责任人。其四，公正原则，要求尊重原作者与数据主体的合法权益，在训练数据使用与生成结果分发中避免不公平地损害他人利益\cite{floridi2018}。这些原则与工程伦理中的公众安全、职业诚信、可持续发展等基本要求相一致，是后续技术与管理措施的价值基础。
+
+\subsection{技术层面：提供可验证的技术手段}
+
+技术层面的目标是把伦理要求转化为可验证、可审计的系统能力。一是数据溯源，记录数据来源、许可证、处理过程与版本，为合规审查与责任追溯提供依据。二是内容标识，综合采用显式提示、隐式元数据、数字水印与检测识别技术，使生成内容可识别、可追溯。三是质量护栏，在代码生成与内容生成链路中引入幻觉检测、相似度比对、敏感信息过滤与安全扫描，降低错误与侵权风险。四是日志审计，保留提示词、模型版本、输出结果与人工修改记录，使事故可以回放、定位与问责。技术手段并不能替代制度与人的判断，但可以显著降低治理成本，使伦理要求具备工程可操作性。
+
+\subsection{制度层面：构建全流程规则约束}
+
+制度层面需要法律法规、组织规范、行业标准与职业伦理共同发力。法律法规为 AIGC 应用划定底线，《生成式人工智能服务管理暂行办法》\cite{cac2023}《人工智能生成合成内容标识办法》\cite{cac2025}以及相关国家标准\cite{gb45654}构成了当前治理的基本依据。组织规范则应把外部要求转化为内部制度，例如制定 AIGC 使用政策、数据分类分级清单、工具准入与审批流程、代码审核与对外发布规范。行业标准与认证机制可以为不同规模的企业提供可比较的实践基准，降低合规成本。职业伦理教育则应把 AI 使用规范纳入工程师继续教育与项目评审清单，使“核验、追溯、负责”成为职业习惯。只有制度约束与职业自律相互配合，治理框架才能持续运转。
+
+\subsection{研发流程的落地机制}
+
+为使治理框架真正落地，本文建议在软件工程研发流程中设置五个关键控制点（表~\ref{tab:control}）：需求与立项阶段判断是否必须使用 AIGC 并登记使用场景；数据与训练阶段审查数据许可与来源并做去标识化处理；开发与集成阶段要求生成代码人工复核并记录提示与模型版本；测试与评估阶段增加幻觉、偏见、泄露测试与相似度比对；上线与运营阶段按要求添加标识、留存日志并建立事故响应机制。与此配套，团队可建立“最小可行清单”：数据来源清单、人工复核点、内容标识、事故响应四项缺一不可。伦理审查不应是额外的文档负担，而应成为研发流程的默认门禁——不满足条件就不进入下一阶段。
+
+\begin{table}[htbp]
+\centering
+\caption{软件工程研发流程中的伦理控制点}
+\zihao{-5}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+研发阶段 & 关键控制点 & 应留存的证据 \\
+\midrule
+需求与立项 & 判断是否必须使用 AIGC；登记使用场景与数据范围 & 需求评审记录、场景登记表 \\
+数据与训练 & 审查数据许可与来源；去标识化；保留出处 & 数据来源清单、许可证明、处理日志 \\
+开发与集成 & 生成代码人工复核；记录提示词与模型版本 & 代码评审记录、提示与版本日志 \\
+测试与评估 & 增加幻觉、偏见、泄露测试；相似度比对 & 测试报告、相似度检测结果 \\
+上线与运营 & 添加显式与隐式标识；日志留痕；事故响应 & 标识记录、审计日志、应急预案 \\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}
+\raggedright\zihao{-5} 注：根据本文提出的协同治理框架整理。
+\label{tab:control}
+\end{table}
+
+\section{结论与展望}
+
+本文以国内外典型事件为切入点，分析了 AIGC 嵌入软件工程流程后引发的知识产权、责任归属、透明真实与隐私安全等工程伦理问题，并构建了伦理、技术、制度三层协同治理框架。研究可以得到三点结论。第一，AIGC 的工程伦理风险具有结构性，源于技术范式变化与责任链条重构，而非个别产品的缺陷；仅靠事后追责无法应对，必须将治理前移。第二，核心矛盾在于效率提升与责任可追溯性之间的失衡：参与主体增多、模型黑箱与输出不可复现放大了多手问题与责任鸿沟，因此需要通过数据溯源、内容标识、日志审计等技术手段恢复可追溯性，并在关键节点坚持“人在回路”。第三，治理需要伦理、技术、制度协同：伦理提出“应该做什么”，技术解决“怎么做到”，制度确保“必须做到”，三者缺一不可。
+
+展望未来，AIGC 工程伦理治理将呈现三个趋势：一是治理左移，合规要求从事后追责前移到需求与设计阶段；二是可信基础设施化，溯源、水印、审计与评估能力将成为软件系统的基础组件；三是专业化与标准化，AI 工程伦理将逐步进入行业标准、认证体系与工程师职业培训。对于软件工程专业学生与从业者而言，应当把 AIGC 视为“需要验证的协作者”，在享受效率红利的同时，守住核验、溯源与负责的底线，让每一次生成都可验证、可追溯、可负责\cite{caict2022}。
+
+% ======================== 参考文献 ========================
+\begin{thebibliography}{99}
+
+\bibitem{so2024} Stack Overflow. Stack Overflow Developer Survey 2024[R]. New York: Stack Overflow, 2024.
+
+\bibitem{doe2022} Doe v. GitHub, Inc., No. 3:22-cv-06823 (N.D. Cal. 2022).
+
+\bibitem{mata2023} Mata v. Avianca, Inc., 678 F. Supp. 3d 443 (S.D.N.Y. 2023).
+
+\bibitem{cac2023} 国家互联网信息办公室, 国家发展和改革委员会, 教育部, 等. 生成式人工智能服务管理暂行办法[Z]. 2023-07-10.
+
+\bibitem{cac2025} 国家互联网信息办公室, 工业和信息化部, 公安部, 国家广播电视总局. 人工智能生成合成内容标识办法[Z]. 2025-03-14.
+
+\bibitem{li2016} 李正风, 丛杭青, 王前, 等. 工程伦理[M]. 北京: 清华大学出版社, 2016.
+
+\bibitem{gb45654} 全国网络安全标准化技术委员会. 网络安全技术 生成式人工智能服务安全基本要求: GB/T 45654—2025[S]. 北京: 中国标准出版社, 2025.
+
+\bibitem{bender2021} Bender E M, Gebru T, McMillan-Major A, et al. On the dangers of stochastic parrots: Can language models be too big?[C]//Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency. New York: ACM, 2021: 610-623.
+
+\bibitem{wang2017} 王迁. 论人工智能生成的内容在著作权法中的定性[J]. 法律科学(西北政法大学学报), 2017, 35(5): 148-155.
+
+\bibitem{martin2005} Martin M W, Schinzinger R. Ethics in Engineering[M]. 4th ed. New York: McGraw-Hill, 2005.
+
+\bibitem{jobin2019} Jobin A, Ienca M, Vayena E. The global landscape of AI ethics guidelines[J]. Nature Machine Intelligence, 2019, 1(9): 389-399.
+
+\bibitem{dwivedi2023} Dwivedi Y K, Kshetri N, Hughes L, et al. So what if ChatGPT wrote it? Multidisciplinary perspectives on opportunities, challenges and implications of generative conversational AI for research, practice and policy[J]. International Journal of Information Management, 2023, 71: 102642.
+
+\bibitem{floridi2018} Floridi L, Cowls J, Beltrametti M, et al. AI4People—An ethical framework for a good AI society: Opportunities, risks, principles, and recommendations[J]. Minds and Machines, 2018, 28(4): 689-707.
+
+\bibitem{caict2022} 中国信息通信研究院. 人工智能生成内容（AIGC）白皮书（2022年）[R]. 北京: 中国信息通信研究院, 2022.
+
+\end{thebibliography}
+
+\end{document}
